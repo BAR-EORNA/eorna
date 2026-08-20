@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BLOG — BAR EORNA</title>
+<meta name="description" content="BAR EORNAの日々の記録。Group Therapy Here.">
+<meta name="theme-color" content="#0C0A08">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Shippori+Mincho:wght@700;800&family=Space+Mono:wght@400;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0C0A08;--panel:#15110D;--cream:#E9E3D3;--gold:#C9A96A;
+  --dim:#9a9081;--faint:#6b6355;--hair:rgba(233,227,211,.13);
+  --disp:'Anton',sans-serif;--min:'Shippori Mincho',serif;--mono:'Space Mono',monospace;--sans:'Noto Sans JP',sans-serif;
+  --r:22px;--rs:16px;--pad:14px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:var(--sans);line-height:1.8;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{padding:0 var(--pad) 6vh;max-width:720px;margin:0 auto}
+
+#mast{position:sticky;top:0;z-index:90;background:rgba(12,10,8,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--hair)}
+.mrow{display:flex;justify-content:space-between;align-items:center;padding:.85rem var(--pad)}
+.brand{font-family:var(--disp);font-size:1.2rem;letter-spacing:.05em}
+.brand i{font-style:normal;color:var(--gold)}
+.back{font-family:var(--mono);font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);border:1px solid var(--hair);padding:.42rem .75rem;border-radius:999px}
+
+.head{padding:2.6rem 0 1.6rem;text-align:left}
+.kick{font-family:var(--mono);font-size:.56rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
+h1{font-family:var(--disp);font-size:clamp(2.4rem,10vw,3.6rem);letter-spacing:.02em}
+.sub{font-family:var(--min);font-weight:700;color:var(--dim);margin-top:.5rem;font-size:.95rem}
+
+.card{background:linear-gradient(180deg,#17130E,#120F0B);border:1px solid var(--hair);border-radius:var(--r);padding:1.5rem 1.2rem;margin:16px 0;box-shadow:inset 0 1px 0 rgba(233,227,211,.06)}
+.pmeta{font-family:var(--mono);font-size:.52rem;letter-spacing:.2em;color:var(--faint);text-transform:uppercase;margin-bottom:.6rem}
+.ptitle{font-family:var(--min);font-weight:800;font-size:1.2rem;line-height:1.5;margin-bottom:1rem;color:var(--cream)}
+.pbody{font-size:.92rem;line-height:1.9;color:var(--dim)}
+.pbody p{margin:0 0 1rem}
+.pbody img,.pbody iframe{display:block;width:100%;height:auto;border-radius:var(--rs);border:1px solid var(--hair);margin:.4rem 0 1.1rem}
+.pbody iframe{aspect-ratio:16/9;height:auto}
+
+.state{text-align:center;padding:4rem 1rem;color:var(--dim);font-family:var(--mono);font-size:.8rem}
+.state b{display:block;font-family:var(--min);font-weight:800;font-size:1.1rem;color:var(--cream);margin-bottom:.5rem}
+
+.loadmore{display:flex;align-items:center;justify-content:center;height:52px;margin-top:1rem;border:1px solid var(--gold);color:var(--gold);border-radius:999px;font-family:var(--mono);font-size:.6rem;letter-spacing:.22em;text-transform:uppercase}
+.loadmore:active{background:var(--gold);color:var(--bg)}
+.loadmore[disabled]{opacity:.4}
+
+footer{padding:5vh var(--pad) 4vh;max-width:720px;margin:0 auto;text-align:center}
+.foot-link{display:inline-block;font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);border:1px solid var(--hair);padding:.7rem 1.4rem;border-radius:999px}
+</style>
+</head>
+<body>
+
+<div id="mast">
+  <div class="mrow">
+    <a class="back" href="index.html">← EORNA TOPへ</a>
+    <div class="brand">EORNA<i>.</i></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="head">
+    <div class="kick">Group Therapy Here</div>
+    <h1>BLOG</h1>
+    <div class="sub">新宿三丁目、地下の止まり木から。</div>
+  </div>
+
+  <div id="feed">
+    <div class="state"><b>読み込み中</b>最新の記事を取りに行っています。</div>
+  </div>
+
+  <button class="loadmore" id="loadMoreBtn" style="display:none">さらに読み込む</button>
+</div>
+
+<footer>
+  <a class="foot-link" href="https://bareorna.blogspot.com" target="_blank" rel="noopener">全記事・コメントを見る</a>
+</footer>
+
+<script>
+(function(){
+  var BLOG_HOST = 'https://bareorna.blogspot.com';
+  var PAGE_SIZE = 8;
+  var startIndex = 1;
+  var timeoutId;
+
+  function formatDate(iso){
+    var d = new Date(iso);
+    return d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0');
+  }
+
+  function cardHtml(entry){
+    var title = (entry.title && entry.title.$t) ? entry.title.$t : '無題の記事';
+    var body = (entry.content && entry.content.$t) ? entry.content.$t
+             : ((entry.summary && entry.summary.$t) ? entry.summary.$t : '');
+    var published = entry.published && entry.published.$t ? entry.published.$t : null;
+    var dateLabel = published ? formatDate(published) : '';
+    return '<article class="card">'
+      + '<div class="pmeta">'+dateLabel+'</div>'
+      + '<div class="ptitle">'+title+'</div>'
+      + '<div class="pbody">'+body+'</div>'
+      + '</article>';
+  }
+
+  function showEmpty(){
+    document.getElementById('feed').innerHTML =
+      '<div class="state"><b>記事はまだありません</b>次の投稿をお待ちください。</div>';
+  }
+
+  function showError(){
+    document.getElementById('feed').innerHTML =
+      '<div class="state"><b>読み込めませんでした</b>時間をおいてもう一度開くか、'
+      + '<a href="'+BLOG_HOST+'" target="_blank" rel="noopener" style="color:var(--gold)">Blogger側</a>で直接ご覧ください。</div>';
+  }
+
+  window.eornaBlogCallback = function(data){
+    clearTimeout(timeoutId);
+    var feedEl = document.getElementById('feed');
+    var btn = document.getElementById('loadMoreBtn');
+
+    try{
+      var entries = (data.feed && data.feed.entry) ? data.feed.entry : [];
+
+      if(startIndex === 1 && entries.length === 0){
+        showEmpty();
+        return;
+      }
+      if(startIndex === 1){
+        feedEl.innerHTML = '';
+      }
+
+      entries.forEach(function(entry){
+        feedEl.insertAdjacentHTML('beforeend', cardHtml(entry));
+      });
+
+      if(entries.length === PAGE_SIZE){
+        startIndex += PAGE_SIZE;
+        btn.style.display = 'flex';
+        btn.disabled = false;
+        btn.textContent = 'さらに読み込む';
+      } else {
+        btn.style.display = 'none';
+      }
+    }catch(e){
+      showError();
+    }
+  };
+
+  function loadPage(){
+    var s = document.createElement('script');
+    s.src = BLOG_HOST + '/feeds/posts/default?alt=json-in-script&start-index='
+      + startIndex + '&max-results=' + PAGE_SIZE + '&callback=eornaBlogCallback';
+    s.onerror = showError;
+    document.body.appendChild(s);
+    timeoutId = setTimeout(showError, 8000);
+  }
+
+  document.getElementById('loadMoreBtn').addEventListener('click', function(){
+    this.disabled = true;
+    this.textContent = '読み込み中…';
+    loadPage();
+  });
+
+  loadPage();
+})();
+</script>
+
+</body>
+</html>
