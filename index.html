@@ -341,6 +341,91 @@ a:focus-visible,button:focus-visible,.brand:focus-visible{outline:2px solid var(
   </div>
 </section>
 
+<!-- BLOG CARD -->
+<section class="shelf" id="blog">
+  <div class="shead">
+    <div><span class="seye">Blog</span><div class="stt">近況</div></div>
+  </div>
+  <div class="card fu" id="blogCard">
+    <div class="mnote" id="blogMeta">読み込み中</div>
+    <div class="blogtitle" id="blogTitle"></div>
+    <div class="blogbody" id="blogBody"></div>
+    <a class="lk" href="blog.html">過去の記事を見る →</a>
+  </div>
+</section>
+
+<style>
+  .blogtitle{font-family:var(--min);font-weight:800;font-size:1.15rem;line-height:1.5;margin:.6rem 0 1rem;color:var(--cream)}
+  .blogbody{font-size:.92rem;line-height:1.9;color:var(--dim)}
+  .blogbody p{margin:0 0 1rem}
+  .blogbody img,.blogbody iframe{display:block;width:100%;height:auto;border-radius:var(--rs);border:1px solid var(--hair);margin:.4rem 0 1.1rem}
+  .blogbody iframe{aspect-ratio:16/9;height:auto}
+  #blogCard .lk{margin-top:.4rem}
+</style>
+
+<script>
+(function(){
+  var BLOG_HOST = 'https://bareorna.blogspot.com';
+  var TIMEOUT_MS = 8000;
+
+  function formatDate(iso){
+    var d = new Date(iso);
+    var y = d.getFullYear();
+    var m = String(d.getMonth()+1).padStart(2,'0');
+    var day = String(d.getDate()).padStart(2,'0');
+    return y+'.'+m+'.'+day;
+  }
+
+  function renderLatest(entry){
+    var metaEl = document.getElementById('blogMeta');
+    var titleEl = document.getElementById('blogTitle');
+    var bodyEl = document.getElementById('blogBody');
+
+    if(!entry){
+      metaEl.textContent = '';
+      titleEl.textContent = '記事はまだありません';
+      bodyEl.innerHTML = '<p>次の投稿をお待ちください。</p>';
+      return;
+    }
+
+    var title = (entry.title && entry.title.$t) ? entry.title.$t : '無題の記事';
+    var body = (entry.content && entry.content.$t) ? entry.content.$t
+             : ((entry.summary && entry.summary.$t) ? entry.summary.$t : '');
+    var published = entry.published && entry.published.$t ? entry.published.$t : null;
+
+    metaEl.textContent = published ? formatDate(published) : '';
+    titleEl.textContent = title;
+    bodyEl.innerHTML = body;
+  }
+
+  function showError(){
+    var metaEl = document.getElementById('blogMeta');
+    var titleEl = document.getElementById('blogTitle');
+    var bodyEl = document.getElementById('blogBody');
+    metaEl.textContent = '';
+    titleEl.textContent = '読み込めませんでした';
+    bodyEl.innerHTML = '<p>時間をおいてもう一度開くか、<a href="'+BLOG_HOST+'" target="_blank" rel="noopener" style="color:var(--gold)">Blogger側</a>で直接ご覧ください。</p>';
+  }
+
+  window.eornaBlogCallback = function(data){
+    clearTimeout(window.__eornaBlogTimeout);
+    try{
+      var entries = (data.feed && data.feed.entry) ? data.feed.entry : [];
+      renderLatest(entries[0] || null);
+    }catch(e){
+      showError();
+    }
+  };
+
+  var s = document.createElement('script');
+  s.src = BLOG_HOST + '/feeds/posts/default?alt=json-in-script&max-results=1&callback=eornaBlogCallback';
+  s.onerror = showError;
+  document.body.appendChild(s);
+
+  window.__eornaBlogTimeout = setTimeout(showError, TIMEOUT_MS);
+})();
+</script>
+
 <!-- VISIT CARD -->
 <section class="shelf" id="visit">
   <div class="shead">
