@@ -68,8 +68,8 @@ body::before{content:"";position:fixed;inset:0;z-index:80;pointer-events:none;op
 /* ===== shelf ===== */
 .shelf{margin:26px 0 6px}
 .shead{display:flex;justify-content:space-between;align-items:baseline;padding:0 2px;margin-bottom:.75rem}
-.seye{font-family:var(--mono);font-size:.54rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:.3rem}
-.stt{font-family:var(--disp);font-size:clamp(1.5rem,7vw,2.2rem);letter-spacing:.02em}
+.seye{font-weight:inherit;font-family:var(--mono);font-size:.54rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:.3rem}
+.stt{font-weight:inherit;font-family:var(--disp);font-size:clamp(1.5rem,7vw,2.2rem);letter-spacing:.02em}
 .sall{font-family:var(--mono);font-size:.56rem;letter-spacing:.18em;color:var(--dim);text-transform:uppercase;border-bottom:1px solid var(--hair);padding-bottom:.2rem}
 .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
@@ -85,7 +85,7 @@ body::before{content:"";position:fixed;inset:0;z-index:80;pointer-events:none;op
 .epc.more span{font-family:var(--mono);font-size:.62rem;letter-spacing:.24em;color:var(--gold);text-transform:uppercase}
 /* ===== cards ===== */
 .card{background:var(--panel);border:1px solid var(--hair);border-radius:var(--r);padding:1.5rem 1.2rem;margin:14px 0}
-.cat{font-family:var(--disp);font-size:.85rem;letter-spacing:.12em;margin:1.4rem 0 .3rem;color:var(--gold)}
+.cat{font-weight:inherit;font-family:var(--disp);font-size:.85rem;letter-spacing:.12em;margin:1.4rem 0 .3rem;color:var(--gold)}
 .cat:first-of-type{margin-top:.4rem}
 .mi{display:flex;align-items:baseline;gap:.55rem;padding:.6rem 0;border-bottom:1px solid var(--hair)}
 .mn{font-family:var(--min);font-weight:800;font-size:1.02rem}
@@ -301,20 +301,20 @@ a:focus-visible,button:focus-visible,.brand:focus-visible{outline:2px solid var(
 <!-- MENU CARD -->
 <section class="shelf" id="menu">
   <div class="shead">
-    <div><span class="seye">Menu</span><div class="stt">品書</div></div>
+    <div><h2 class="seye">Menu</h2><h2 class="stt">品書</h2></div>
   </div>
   <div class="card fu">
-    <div class="cat">SINGLE MALT</div>
+    <h2 class="cat">SINGLE MALT</h2>
     <div class="mi"><span class="mn">Macallan 12y</span><span class="ms">Speyside</span><span class="ml"></span><span class="mp">¥2,000</span></div>
     <div class="mi"><span class="mn">Bowmore 18y</span><span class="ms">Islay</span><span class="ml"></span><span class="mp">¥2,500</span></div>
     <div class="mi"><span class="mn">Talisker 10y</span><span class="ms">Islands</span><span class="ml"></span><span class="mp">¥1,200</span></div>
-    <div class="cat">COCKTAILS</div>
+    <h2 class="cat">COCKTAILS</h2>
     <div class="mi"><span class="mn">Gin &amp; Tonic</span><span class="ms">Gin</span><span class="ml"></span><span class="mp">¥1,000〜</span></div>
     <div class="mi"><span class="mn">God Father</span><span class="ms">Whisky</span><span class="ml"></span><span class="mp">¥1,000〜</span></div>
     <div class="mi"><span class="mn">Margarita</span><span class="ms">Tequila</span><span class="ml"></span><span class="mp">¥1,000〜</span></div>
     <div class="mi"><span class="mn">ゾンビ</span><span class="ms">Rum</span><span class="ml"></span><span class="mp">¥2,000</span></div>
     <div class="mi"><span class="mn">ヨロコバシカ</span><span class="ms">Brandy</span><span class="ml"></span><span class="mp">¥1,200</span></div>
-    <div class="cat">DRAUGHT &amp; SIGNATURE</div>
+    <h2 class="cat">DRAUGHT &amp; SIGNATURE</h2>
     <div class="mi"><span class="mn">本日のドラフト</span><span class="ms">London Pride · 1 Tap</span><span class="ml"></span><span class="mp">¥1,400</span></div>
     <div class="mi"><span class="mn">Dublin Drop</span><span class="ms">Guinness × Jameson × Baileys</span><span class="ml"></span><span class="mp">¥1,800</span></div>
     <div class="sigvids"><figure><video src="vid%20cocktail.mp4" autoplay loop muted playsinline poster="IMG_3185.jpeg"></video><figcaption>ゾンビ</figcaption></figure><figure><video src="vid%20download.mp4" autoplay loop muted playsinline poster="IMG_3185.jpeg"></video><figcaption>ヨロコバシカ</figcaption></figure></div>
@@ -325,7 +325,7 @@ a:focus-visible,button:focus-visible,.brand:focus-visible{outline:2px solid var(
 <!-- STORY CARD -->
 <section class="shelf" id="story">
   <div class="shead">
-    <div><span class="seye">Story</span><div class="stt">物語</div></div>
+    <div><h2 class="seye">Story</h2><h2 class="stt">物語</h2></div>
   </div>
   <div class="card fu">
     <div class="psq" id="ownerImg">
@@ -343,7 +343,7 @@ a:focus-visible,button:focus-visible,.brand:focus-visible{outline:2px solid var(
 <!-- BLOG CARD -->
 <section class="shelf" id="blog">
   <div class="shead">
-    <div><span class="seye">Blog</span><div class="stt">近況</div></div>
+    <div><h2 class="seye">Blog</h2><h2 class="stt">近況</h2></div>
   </div>
   <div class="card fu" id="blogCard">
     <div class="mnote" id="blogMeta">読み込み中</div>
