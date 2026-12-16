@@ -232,6 +232,12 @@ html[lang=en] h1{font-size:39px}
 .texture{width:min(100%,510px);justify-self:center;min-width:0}
 .film-under{gap:clamp(10px,1.5vw,18px);padding-top:6px;min-height:50px;letter-spacing:.055em}
 .film-under .shotname{font:500 18px/1.45 var(--serif)}
+@media(max-width:389px){
+ .film-under{gap:6px}
+ .film-under i{display:none}
+ .film-under .shotname{font-size:clamp(14px,4.6vw,17px);letter-spacing:0;margin-right:auto}
+ .film-under small#roll{letter-spacing:0}
+}
 .film-under small{font-size:11px;color:var(--gold);letter-spacing:.14em;white-space:nowrap;font-variant-numeric:tabular-nums}
 .film-under i{height:1px;flex:1;background:var(--rule)}
 .film-under .motion-ctrl{position:static;flex:none;margin-inline:-10px -12px;border:0;border-radius:0;background:transparent;color:var(--gold)}
