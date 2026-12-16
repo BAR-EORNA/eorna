@@ -1,0 +1,64 @@
+/* BAR EORNA: A+ RESERVE / scoped Japanese storefront layer */
+.rsv-hero,.rsv-price,.rsv-film{--rsv-ink:#0e0c0b;--rsv-ivory:#f3eadb;--rsv-gold:#d2ac68;--rsv-copy:#d2c4b0;--rsv-sans:system-ui,-apple-system,"Hiragino Sans",sans-serif;--rsv-mincho:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif}
+.rsv-hero{display:grid;grid-template-areas:"main" "meta";isolation:isolate;background:var(--rsv-ink);color:var(--rsv-ivory)}
+.rsv-hero figure,.rsv-hero .heroCopy{grid-area:main}
+.rsv-hero figure{position:relative;background:var(--rsv-ink)}
+.rsv-hero figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 57%;filter:brightness(.95) saturate(.83)}
+.rsv-hero figure:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#0d0b0a 0%,#0d0b0af0 22%,#0d0b0a9c 46%,#0d0b0a19 75%),linear-gradient(0deg,#0d0b0a 0%,transparent 34%);pointer-events:none}
+.rsv-hero figure:after{content:"";position:absolute;inset:19px 22px 22px;border:1px solid #dec39458;z-index:1;pointer-events:none}
+.rsv-hero figcaption{position:absolute;z-index:2;right:37px;bottom:36px;color:#f3e3c8;font:800 9px/1.4 var(--rsv-sans);letter-spacing:.27em;text-shadow:0 1px 5px black}
+.rsv-hero .heroCopy{align-self:center;padding:clamp(5.4rem,8.6vw,9rem) 6.6vw clamp(4.8rem,8.3vw,8.6rem);z-index:2}
+.rsv-kicker{display:flex;gap:1.25rem;align-items:center;margin-bottom:1.45rem;color:var(--rsv-gold);font:800 10px/1.4 var(--rsv-sans);letter-spacing:.29em}
+.rsv-kicker:before{content:"";width:34px;height:1px;background:var(--rsv-gold)}
+.rsv-hero .rsv-wordmark{font:900 clamp(3.6rem,10.5vw,10rem)/.9 Arial Black,system-ui,sans-serif;letter-spacing:-.074em;text-shadow:0 3px 30px #100b07b5;-webkit-text-stroke:.011em currentColor;white-space:nowrap;text-transform:uppercase;width:max-content}
+.rsv-hero h2{font:700 clamp(2.35rem,4vw,4rem)/1.22 var(--rsv-mincho);letter-spacing:-.045em;margin:1.7rem 0 .85rem;text-wrap:initial}
+.rsv-hero .lede{font:clamp(.84rem,1.2vw,1rem)/1.85 var(--rsv-sans);color:var(--rsv-copy)}
+.rsv-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.3rem}
+.rsv-btn{display:inline-flex;align-items:center;gap:.8rem;min-height:46px;padding:.6rem 1.05rem;border:1px solid currentColor;color:inherit;text-decoration:none;font:800 .86rem/1.4 var(--rsv-sans);letter-spacing:.055em}
+.rsv-btn:hover{background:var(--rsv-ivory);color:var(--rsv-ink)}
+.rsv-primary{background:#d3ad6b;color:#19130b;border-color:#d3ad6b}
+.rsv-hero .heroMeta{grid-area:meta;display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid #d4ac6559;background:#140f0b;padding:.95rem 4vw;text-align:center;font:800 11px/1.4 var(--rsv-sans);letter-spacing:.19em;color:var(--rsv-gold)}
+.rsv-hero .heroMeta span+span{border-left:1px solid #d2ac6859}
+.rsv-price{color:#21150b;background:repeating-linear-gradient(0deg,transparent 0 3px,#ffefc30f 3px 4px),linear-gradient(115deg,#ae824b,#dbb878 56%,#c39a56)}
+.rsv-priceIn{width:min(1200px,calc(100% - 13.2vw));margin:auto;position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:1.25rem clamp(1.3rem,5vw,5rem);padding-block:clamp(2.8rem,5.1vw,5rem);font:1rem/1.8 var(--rsv-sans)}
+.rsv-priceIn:before,.rsv-priceIn:after{content:"";height:1px;background:#2a170f6e;position:absolute;inset-inline:0}
+.rsv-priceIn:before{top:19px}.rsv-priceIn:after{bottom:19px}
+.rsv-price .k{grid-column:1/-1;font:800 11px/1.4 var(--rsv-sans);letter-spacing:.24em;color:#382410}
+.rsv-price #price-title{font:900 clamp(3.9rem,9.8vw,9rem)/.81 Arial Black,system-ui,sans-serif;letter-spacing:-.08em;text-wrap:nowrap}
+.rsv-price #price-title span{color:#614226}
+.rsv-price .tariff-row{display:grid;grid-template-columns:5.2em auto;align-items:baseline;gap:.75rem;padding:.48rem 0;border-bottom:1px solid #3b240f68;letter-spacing:.08em}
+.rsv-price .tariff-row:first-child{border-top:1px solid #3b240f68}
+.rsv-price strong{font-size:clamp(1.45rem,3.1vw,3rem);line-height:1.08;letter-spacing:-.055em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rsv-price strong span{font-size:.59em;margin-left:.09em}
+.rsv-price small{display:inline-block;font-size:.68rem;letter-spacing:0}
+.rsv-price .tariff-note{margin-top:.7rem;font-size:.82rem;letter-spacing:.055em}
+.rsv-film{margin:clamp(2rem,5vw,4rem) auto;width:min(1180px,90%);display:grid;grid-template-columns:2.5fr 1fr;background:#110d0c;border-block:1px solid #d8bb862e}
+.rsv-film video{aspect-ratio:2.05;object-fit:cover}
+.rsv-film figcaption{display:grid;align-content:center;gap:.8rem;padding:clamp(1rem,3.5vw,3rem);font:700 clamp(1.1rem,2.1vw,2rem)/1.55 var(--rsv-mincho);color:var(--rsv-ivory)}
+.rsv-film figcaption span{color:var(--rsv-gold);font:800 10px/1.4 var(--rsv-sans);letter-spacing:.24em}
+body:lang(ja) .mast .brand,body:lang(ja) .closeout strong{font-weight:900;text-transform:uppercase}
+@media(max-width:850px) and (min-width:651px){.rsv-hero .heroCopy{padding-block:5rem}.rsv-priceIn{gap:1rem 1.6rem}}
+@media(max-width:650px){
+ .rsv-hero figure img{height:min(82vw,430px);object-position:59% 54%}
+ .rsv-hero figure:before{height:min(82vw,430px);background:linear-gradient(0deg,#0e0c0b 1%,#0e0c0b38 42%,#0e0c0b76 100%)}
+ .rsv-hero figure:after{inset:11px 11px auto;height:calc(min(82vw,430px) - 16px);border-bottom:0}
+ .rsv-hero figcaption{top:21px;bottom:auto;right:21px;font-size:8px;letter-spacing:.21em}
+ .rsv-hero .heroCopy{padding:min(49vw,257px) 22px 1.55rem}
+ .rsv-kicker{font-size:9px;margin-bottom:.7rem;letter-spacing:.19em;gap:.75rem}
+ .rsv-kicker:before{width:20px}
+ .rsv-hero .rsv-wordmark{font-size:clamp(2.8rem,13.2vw,5.25rem)}
+ .rsv-hero h2{font-size:clamp(1.95rem,7vw,2.8rem);margin:.82rem 0 .43rem}
+ .rsv-hero h2 br{display:none}
+ .rsv-actions{margin-top:.95rem}
+ .rsv-hero .heroMeta{padding:.77rem 2vw;font-size:9px;letter-spacing:.08em}
+ .rsv-priceIn{width:calc(100% - 44px);grid-template-columns:1fr;gap:1rem;padding-block:2.2rem 2.45rem}
+ .rsv-priceIn:before{top:13px}.rsv-priceIn:after{bottom:13px}
+ .rsv-price #price-title{font-size:clamp(2.25rem,12.9vw,4.7rem);letter-spacing:-.075em}
+ .rsv-price #price-title br{display:none}
+ .rsv-price .tariff-row{grid-template-columns:5.2em 1fr;gap:.3rem}
+ .rsv-price strong{font-size:1.9rem}
+ .rsv-film{grid-template-columns:1fr}
+}
+/* Match the selected A+ wordmark in the Japanese masthead only. */
+body:lang(ja) .mast .brand img{display:none}
+body:lang(ja) .mast .brand span{font:900 1.35rem/1 Arial Black,system-ui,sans-serif;letter-spacing:-.045em;-webkit-text-stroke:.011em currentColor;white-space:nowrap}
