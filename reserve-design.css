@@ -473,3 +473,14 @@ html,body{background:#000}
 }
 .rsv-hero .rsv-actions a.rsv-btn:hover{background:#000;color:#fff1db}
 .rsv-hero .rsv-actions a:not(.rsv-primary){background:#000}
+
+/* Numerals share the display serif so prices and counts match the wordmark. */
+.rsv-count,#collection .rsv-count,#collection .numeral,#collection .numeral span,.rsv-price strong{
+ font-family:var(--eorna-display),var(--jp),Georgia,serif;
+ font-weight:700;
+ font-variant-numeric:lining-nums tabular-nums;
+}
+#collection .numeral{letter-spacing:-.015em}
+#collection h2 .rsv-count{font-size:1.08em;letter-spacing:.01em}
+.rsv-price strong{letter-spacing:.01em}
+.rsv-price strong span,.rsv-price strong small{font-family:var(--jp),serif;font-weight:600}
