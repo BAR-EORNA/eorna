@@ -18,7 +18,7 @@
 .rsv-btn:hover{background:var(--rsv-ivory);color:var(--rsv-ink)}
 .rsv-primary{background:#d3ad6b;color:#19130b;border-color:#d3ad6b}
 .rsv-hero .heroMeta{grid-area:meta;display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid #d4ac6559;background:#140f0b;padding:.95rem 4vw;text-align:center;font:800 11px/1.4 var(--rsv-sans);letter-spacing:.19em;color:var(--rsv-gold)}
-.rsv-hero .heroMeta span+span{border-left:1px solid #d2ac6859}
+.rsv-hero .heroMeta > span+span{border-left:1px solid #d2ac6859}
 .rsv-price{color:#21150b;background:repeating-linear-gradient(0deg,transparent 0 3px,#ffefc30f 3px 4px),linear-gradient(115deg,#ae824b,#dbb878 56%,#c39a56)}
 .rsv-priceIn{width:min(1200px,calc(100% - 13.2vw));margin:auto;position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:1.25rem clamp(1.3rem,5vw,5rem);padding-block:clamp(2.8rem,5.1vw,5rem);font:1rem/1.8 var(--rsv-sans)}
 .rsv-priceIn:before,.rsv-priceIn:after{content:"";height:1px;background:#2a170f6e;position:absolute;inset-inline:0}
@@ -62,3 +62,414 @@ body:lang(ja) .mast .brand,body:lang(ja) .closeout strong{font-weight:900;text-t
 /* Match the selected A+ wordmark in the Japanese masthead only. */
 body:lang(ja) .mast .brand img{display:none}
 body:lang(ja) .mast .brand span{font:900 1.35rem/1 Arial Black,system-ui,sans-serif;letter-spacing:-.045em;-webkit-text-stroke:.011em currentColor;white-space:nowrap}
+
+/* A+ type refinement, shared by Japanese and English. */
+body:lang(en) .mast .brand img{display:none}
+body:lang(en) .mast .brand span{font:900 1.35rem/1 Arial Black,system-ui,sans-serif;letter-spacing:-.045em;-webkit-text-stroke:.011em currentColor;white-space:nowrap}
+.rsv-hero .heroCopy h2{font-size:clamp(2.05rem,3.55vw,3.54rem);text-wrap:balance}
+.rsv-hero .lede{max-width:32rem}
+.rsv-mobile-break{display:none}
+.rsv-price #price-title{font-size:clamp(3.55rem,9.05vw,8.3rem)}
+#collection .numeral,#collection .numeral span{font-family:system-ui,-apple-system,"Hiragino Sans",sans-serif;font-weight:850;font-variant-numeric:lining-nums tabular-nums}
+#collection .numeral{letter-spacing:-.07em;line-height:.85}
+#collection .numeral span{font-size:.55em;vertical-align:.06em;position:static;margin-left:.09em}
+.rsv-still img{width:100%;height:100%;max-width:none;aspect-ratio:2;object-fit:cover}
+.rsv-still figcaption small{font:600 .7rem/1.5 var(--rsv-sans);letter-spacing:.08em;color:var(--rsv-copy)}
+body:lang(en) .rsv-price .tariff-row{grid-template-columns:minmax(5.45em,auto) minmax(0,1fr)}
+body:lang(en) .rsv-price .tariff-row strong>span{margin-left:0;margin-right:.13em}
+body:lang(en) .rsv-price small{margin-left:.4em}
+@media(max-width:650px){
+ .rsv-hero .heroCopy h2{font-size:clamp(1.64rem,6.35vw,2.45rem);text-wrap:balance}
+ .rsv-hero .heroCopy h2 br{display:initial}
+ .rsv-mobile-break{display:initial}
+ .rsv-price #price-title{font-size:clamp(2.16rem,12.1vw,4.4rem)}
+ .rsv-still img{aspect-ratio:1.6;object-position:61% center}
+}
+body:lang(en) .rsv-price .tariff-row{grid-template-columns:7.05em minmax(0,1fr)}
+
+/* Share numerical typography across the hero, collection and price band. */
+.rsv-count,#collection .rsv-count,#collection .rsv-count span,.rsv-price strong{
+ font-family:system-ui,-apple-system,"Hiragino Sans",sans-serif;
+ font-weight:850;
+ font-variant-numeric:lining-nums tabular-nums;
+}
+.rsv-hero .heroMeta .rsv-count{letter-spacing:.025em}
+body:lang(ja) .rsv-hero .heroCopy h2{font-size:clamp(1.93rem,3.34vw,3.33rem)}
+.rsv-price #price-title{font-size:clamp(3.36rem,8.60vw,7.89rem)}
+@media(max-width:650px){
+ body:lang(ja) .rsv-hero .heroCopy h2{font-size:clamp(1.54rem,5.98vw,2.30rem)}
+ .rsv-price #price-title{font-size:clamp(2.03rem,11.5vw,4.18rem)}
+}
+
+/* Replace the old burgundy accents on both languages, without recolouring photos or the crest. */
+:root{--reserve-brass:#d3ad6b;--reserve-brass-hover:#e8c987;--reserve-near-black:#151210;--wine:var(--reserve-brass)}
+.cta.wine,.ctas .solid,.send{
+ background:var(--reserve-brass);
+ border-color:var(--reserve-brass);
+ color:#21160e;
+}
+.cta.wine:hover,.ctas .solid:hover,.send:hover,.rsv-primary:hover{
+ background:var(--reserve-brass-hover);
+ border-color:var(--reserve-brass-hover);
+ color:#21160e;
+}
+.quick .cta.wine{background:var(--reserve-brass);color:#21160e}
+.quick .cta.wine:hover{background:var(--reserve-brass-hover);color:#21160e}
+.quick,.quick .cta:not(.wine){background:#1b1713;color:#f3eadb}
+.quick .cta:focus-visible{outline-offset:-4px}
+.history-block,.factline{background:var(--reserve-near-black);color:#f3eadb}
+.factline,.factline div{border-color:#5b5041}
+
+/* Low-key tungsten treatment: original venue photography, no replaced scenes. */
+.rsv-hero figure img{
+ filter:brightness(.82) contrast(1.13) saturate(.84) sepia(.10);
+}
+.rsv-hero figure:before{
+ background:linear-gradient(90deg,#0d0b0a 0%,#0d0b0ae8 23%,#0d0b0a83 46%,#0d0b0a0c 74%),
+  linear-gradient(0deg,#0d0b0a 0%,#120d08b8 10%,transparent 40%),
+  radial-gradient(ellipse at 70% 43%,transparent 18%,#140c0775 91%);
+}
+#collection .collection-photo img,#room img,.history-block img,.route img{
+ filter:brightness(.83) contrast(1.12) saturate(.83) sepia(.10);
+}
+#collection .collection-photo,#room figure{position:relative;isolation:isolate}
+#collection .collection-photo::after,#room figure::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(ellipse at 62% 43%,transparent 30%,#100b0760 100%);
+}
+.rsv-still img{filter:brightness(.93) contrast(1.04) saturate(.92)}
+@media(max-width:650px){
+ .rsv-hero figure img{filter:brightness(.87) contrast(1.11) saturate(.84) sepia(.10)}
+ .rsv-hero figure:before{
+  background:linear-gradient(0deg,#0e0c0b 1%,#0e0c0b30 45%,#0e0c0b80 100%),
+   radial-gradient(ellipse at 63% 46%,transparent 24%,#170e0844 95%);
+ }
+}
+
+/* Brass as a focal point, rather than a full-height colour field. */
+.rsv-price{background:#15110e;color:#f3eadb;border-block:1px solid #d2ac6850}
+.rsv-priceIn{grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:clamp(1.35rem,4.4vw,4.7rem);padding-block:clamp(2.25rem,4.6vw,4.4rem)}
+.rsv-priceIn:before,.rsv-priceIn:after{display:none}
+.rsv-priceTitle{
+ min-width:0;
+ background:repeating-linear-gradient(0deg,transparent 0 3px,#fff0cf09 3px 4px),linear-gradient(115deg,#ad854e,#c7a16a 73%,#b5915c);
+ color:#21150b;
+ padding:clamp(1.25rem,3.1vw,3.1rem) clamp(1rem,3.5vw,3.6rem) clamp(1.5rem,3.5vw,3.7rem);
+}
+.rsv-price .k{margin-bottom:clamp(.8rem,1.2vw,1.45rem)}
+.rsv-price #price-title{font-size:clamp(2.4rem,6.65vw,7.2rem)}
+.rsv-price .tariff-row,.rsv-price .tariff-row:first-child{border-color:#d2ac6850}
+.rsv-price .tariff-row>span,.rsv-price .tariff-note{color:#d9cbb7}
+.rsv-price small{color:#ddd1bf}
+.quick .cta.wine{background:#241b12;color:#efcf94;border-color:#b68e56}
+.quick .cta.wine:hover{background:#382a1a;color:#fff0d3}
+@media(max-width:650px){
+ .rsv-priceIn{grid-template-columns:1fr;gap:1rem;padding-block:1.4rem 1.7rem}
+ .rsv-priceTitle{padding:1rem 1rem 1.2rem}
+ .rsv-price .k{margin-bottom:.65rem}
+ .rsv-price #price-title{font-size:clamp(2.03rem,11.1vw,4.08rem)}
+}
+
+/* Feather only the edges. Content and usable controls remain sharp. */
+:root{--reserve-shadow:#100d0b}
+.rsv-hero{background:var(--reserve-shadow)}
+.rsv-hero figure:after{border:0}
+.rsv-hero .heroMeta{border-block-color:#d4ac6526;background:linear-gradient(#100d0b,#14100d)}
+.rsv-price{border-block:0;background:linear-gradient(#14100d,#17120f 48%,#15110e)}
+.rsv-priceTitle{position:relative;isolation:isolate;background:none}
+.rsv-priceTitle::before{
+ content:"";position:absolute;z-index:-1;inset:3px;pointer-events:none;
+ background:linear-gradient(112deg,#b08a54,#c6a270 73%,#b28f62);
+ filter:blur(6px);
+}
+#collection{background:linear-gradient(180deg,#15110e 0%,#241b15 40%,#0d0b09 100%)}
+#collection .collection-photo::after{
+ background:linear-gradient(0deg,#0d0b09 0%,transparent 22%,transparent 85%,#15110e 100%),
+ linear-gradient(270deg,#241b15 0%,transparent 18%),
+ radial-gradient(ellipse at 62% 43%,transparent 28%,#100b074a 100%);
+}
+#drinks{background:linear-gradient(#0d0b09 0%,#0a0908 30%,#100d0b 100%)}
+.pint-scene::after{background:linear-gradient(0deg,#100d0b,transparent 26%,transparent 79%,#100d0b),linear-gradient(90deg,#100d0be8,transparent 72%)}
+.rsv-still{border-color:transparent;background:linear-gradient(110deg,#100d0b,#18120f 68%,#100d0b)}
+.rsv-still img{
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 89%,transparent);
+ mask-image:linear-gradient(90deg,transparent,#000 5%,#000 89%,transparent);
+}
+#room .detail{box-shadow:0 0 12px 6px #110e0bd9}
+.history-block{background:linear-gradient(#11100e,#191410 28%,#191410 70%,#11100e)}
+.journal{border-top-color:transparent}
+#reserve{background:linear-gradient(#11100e,#211a14 35%,#211a14 65%,#11100e)}
+.closeout::after{background:linear-gradient(#11100e,#180e0ad6 25%,#180e0abf 63%,#11100e)}
+@media(max-width:700px){
+ #collection .collection-photo::after{
+  background:linear-gradient(0deg,#1e1712 0%,transparent 31%,transparent 85%,#15110e 100%),
+  radial-gradient(ellipse at 62% 43%,transparent 26%,#100b0758 100%);
+ }
+ .rsv-still img{
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 7%,#000 78%,transparent);
+  mask-image:linear-gradient(180deg,transparent,#000 7%,#000 78%,transparent);
+ }
+}
+/* Matte feathering: the gold fades at its perimeter, with no glow or blur on the letters. */
+.rsv-priceTitle::before{
+ inset:0;
+ filter:none;
+ background:linear-gradient(90deg,#18130f 0%,#b08a54 15px,#c6a270 68%,#b59462 calc(100% - 16px),#18130f 100%);
+ -webkit-mask-image:linear-gradient(0deg,transparent,#000 13px,#000 calc(100% - 12px),transparent);
+ mask-image:linear-gradient(0deg,transparent,#000 13px,#000 calc(100% - 12px),transparent);
+}
+
+/* The brass is a narrow full-width rail, not a feathered rectangle. */
+.rsv-priceIn{
+ width:100%;grid-template-columns:minmax(0,1fr);
+ gap:clamp(.62rem,1.45vw,1.55rem);
+ padding:0 0 clamp(1.45rem,3vw,3rem);
+}
+.rsv-priceTitle{
+ width:100%;
+ padding:clamp(3.15rem,4.4vw,4.05rem) max(6.6vw,calc((100% - 1200px)/2)) clamp(3.1rem,4.55vw,4.2rem);
+ background:linear-gradient(180deg,
+   #14100d 0%,#251c14 10%,#5c472f 21%,#9d7c51 31%,
+   #bc9a66 40%,#c3a16d 53%,#b69665 63%,#92754e 73%,
+   #58432d 84%,#251c14 93%,#15110e 100%);
+}
+.rsv-priceTitle::before{content:none}
+.rsv-price #price-title{font-size:clamp(2.85rem,6.5vw,6rem)}
+.rsv-price #price-title br{display:none}
+.rsv-price .k{margin-bottom:.68rem}
+.rsv-price .rsv-tariffs{width:min(1200px,calc(100% - 13.2vw));margin:auto}
+@media(min-width:651px){
+ .rsv-price .rsv-tariffs{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(1.8rem,5vw,5rem)}
+ .rsv-price .tariff-row{border-top:1px solid #d2ac6850}
+ .rsv-price .tariff-note{grid-column:1/-1;margin-top:1rem}
+}
+@media(max-width:650px){
+ .rsv-priceTitle{padding:3.1rem 22px 3.15rem;}
+ .rsv-price #price-title{font-size:clamp(2.03rem,11.1vw,4.08rem)}
+ .rsv-price .rsv-tariffs{width:calc(100% - 44px)}
+}
+
+/* Let the photograph dissolve into its own surface, not into a second tinted rectangle. */
+:root{
+ --scene-ink:#11100e;
+ --media-soft-vertical:linear-gradient(180deg,transparent 0%,#000 12%,#000 82%,transparent 100%);
+ --media-soft-horizontal:linear-gradient(90deg,transparent 0%,#000 6%,#000 92%,transparent 100%);
+}
+.mast{background:linear-gradient(#151410,var(--scene-ink));border-bottom-color:#d2ac6819}
+.rsv-hero figure img{
+ -webkit-mask-image:linear-gradient(180deg,transparent,#000 37px,#000 calc(100% - 40px),transparent);
+ mask-image:linear-gradient(180deg,transparent,#000 37px,#000 calc(100% - 40px),transparent);
+}
+.rsv-price,.rsv-priceIn{background-color:#15110e}
+.rsv-priceIn{background-color:transparent}
+#collection{background:linear-gradient(#15110e,#211912 38%,#211912 61%,#100d0b)}
+#collection .collection-photo::after{background:none}
+#collection .collection-photo img{
+ -webkit-mask-image:var(--media-soft-vertical),linear-gradient(90deg,#000 0%,#000 81%,transparent 100%);
+ -webkit-mask-composite:source-in;
+ mask-image:var(--media-soft-vertical),linear-gradient(90deg,#000 0%,#000 81%,transparent 100%);
+ mask-composite:intersect;
+}
+#drinks{background:linear-gradient(#100d0b,#100d0b 45%,#100d0b)}
+#drinks .texture video,
+.rsv-still img,
+#room figure img,
+.history-grid img,
+.occasions img,
+#access .entryshot{
+ -webkit-mask-image:var(--media-soft-vertical),var(--media-soft-horizontal);
+ -webkit-mask-composite:source-in;
+ mask-image:var(--media-soft-vertical),var(--media-soft-horizontal);
+ mask-composite:intersect;
+}
+#room figure::after{background:none}
+#room .detail{box-shadow:none}
+.pint,.rsv-still{background:#100d0b}
+.pint-scene{
+ -webkit-mask-image:linear-gradient(180deg,transparent,#000 16%,#000 79%,transparent);
+ mask-image:linear-gradient(180deg,transparent,#000 16%,#000 79%,transparent);
+}
+.pint-scene::after{background:linear-gradient(90deg,#100d0be8,transparent 70%)}
+.rsv-still{border:0;background:linear-gradient(#100d0b,var(--scene-ink))}
+.history-block{background:linear-gradient(var(--scene-ink),#1a1511 35%,#1a1511 65%,var(--scene-ink))}
+#reserve{background:linear-gradient(var(--scene-ink),#201911 31%,#201911 66%,var(--scene-ink))}
+.closeout{background:var(--scene-ink)}
+.closeout>img{
+ -webkit-mask-image:linear-gradient(180deg,transparent,#000 25%,#000 72%,transparent);
+ mask-image:linear-gradient(180deg,transparent,#000 25%,#000 72%,transparent);
+}
+.closeout::after{background:linear-gradient(var(--scene-ink),#180e0ab0 28%,#180e0a9c 63%,var(--scene-ink))}
+body:not(.storypage) footer{border-top-color:#d2ac6824}
+@media(max-width:700px){
+ #collection .collection-photo img{
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 20%,#000 71%,transparent);
+  mask-image:linear-gradient(180deg,transparent,#000 20%,#000 71%,transparent);
+ }
+ .rsv-still img,#drinks .texture video{
+  --media-soft-vertical:linear-gradient(180deg,transparent,#000 13%,#000 76%,transparent);
+ }
+ #room .detail img,.history-grid img{
+  --media-soft-vertical:linear-gradient(180deg,transparent,#000 9%,#000 86%,transparent);
+ }
+}
+
+/* Muted bronze warmth, fully transparent at both vertical boundaries. */
+.rsv-priceTitle{
+ color:#e3ca9e;
+ background:linear-gradient(180deg,
+  transparent 0%,rgba(145,101,49,.025) 12%,rgba(145,101,49,.115) 30%,
+  rgba(145,101,49,.19) 51%,rgba(145,101,49,.10) 74%,
+  rgba(145,101,49,.02) 91%,transparent 100%);
+}
+.rsv-priceTitle .k{color:#d0b58b}
+.rsv-price #price-title span{color:#b59769}
+
+/* Editorial typography: an optical display serif, a Mincho, and quiet UI text. */
+@font-face{font-family:"Eorna Display";src:url("assets/reserve/bodoni-moda-regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Eorna Display";src:url("assets/reserve/bodoni-moda-bold.ttf") format("truetype");font-style:normal;font-weight:700;font-display:swap}
+:root{--eorna-display:"Eorna Display",Georgia,serif;--eorna-paper:#e5d8c4;--eorna-quiet:#c7b9a4;--eorna-trace:#bca37e}
+.rsv-tone-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+body{color:var(--eorna-paper)}
+body:lang(ja) p,body:lang(en) p,body:lang(en) .faq details{font-family:system-ui,-apple-system,"Hiragino Sans",sans-serif}
+body:lang(ja) main h2:not(#price-title){font-family:var(--jp);line-height:1.48;letter-spacing:.005em}
+body:lang(en) main h2,body:lang(en) main h3,main h2[lang="en"]{font-family:var(--eorna-display);font-weight:400;line-height:1.14;letter-spacing:.015em}
+body:lang(ja) .rsv-hero .heroCopy h2{font-family:var(--jp);line-height:1.4;letter-spacing:.015em}
+.rsv-hero .rsv-wordmark{
+ font-family:var(--eorna-display);font-weight:700;letter-spacing:-.032em;
+ font-size:clamp(3.55rem,9.45vw,9.1rem);line-height:.9;
+ color:#eee2ce;-webkit-text-stroke:.022em currentColor;
+}
+body:lang(ja) .mast .brand span,body:lang(en) .mast .brand span,.rsv-footer-brand{
+ font-family:var(--eorna-display);font-weight:700;-webkit-text-stroke:.017em currentColor;letter-spacing:.025em
+}
+body:lang(ja) .mast .brand span,body:lang(en) .mast .brand span{font-size:1.28rem}
+.rsv-footer-brand{font-size:.89rem}
+.label,.eyebrow,.rsv-kicker,.rsv-price .k,.rsv-film figcaption span{
+ font-family:system-ui,-apple-system,"Hiragino Sans",sans-serif;
+ font-weight:600;letter-spacing:.15em;
+}
+.rsv-price .rsv-priceTitle{background:none;color:var(--eorna-paper)}
+.rsv-price #price-title{
+ font-family:var(--eorna-display);font-weight:400;line-height:1;letter-spacing:.085em;
+ font-size:clamp(2.4rem,6.3vw,5.8rem);-webkit-text-stroke:0 transparent;
+}
+.rsv-priceTitle .k{color:var(--eorna-trace)}
+.rsv-price,.rsv-priceIn{background:#15110e}
+.rsv-primary,.cta.wine,.ctas .solid,.send,.quick .cta.wine{
+ background:#171410;border-color:#a38a64;color:#e8d5b7;
+}
+.rsv-primary:hover,.cta.wine:hover,.ctas .solid:hover,.send:hover,.quick .cta.wine:hover{
+ background:#262017;border-color:#c3aa82;color:#f3e6d2;
+}
+.quick .cta.wine{border-right:1px solid #796343}
+.rsv-hero figure img,#collection .collection-photo img,#room img,.history-block img,.route img,
+.occasions img,.entryshot,.rsv-still img,.closeout>img{
+ filter:url(#rsv-neutral-green) sepia(.07) saturate(.80) brightness(.91) contrast(.94);
+}
+@media(max-width:650px){
+ .rsv-hero .rsv-wordmark{font-size:clamp(2.7rem,12vw,4.8rem)}
+ .rsv-price #price-title{font-size:clamp(1.98rem,9.25vw,3.7rem)}
+ .rsv-priceTitle{padding-block:2.9rem 2.4rem}
+}
+#drinks .texture video,.pint-scene video{filter:url(#rsv-neutral-green) sepia(.07) saturate(.80) brightness(.91) contrast(.94)}
+
+/* Give the venue name and the original photograph room to speak for themselves. */
+.rsv-hero figure{min-height:clamp(465px,45vw,660px)}
+.rsv-hero .rsv-actions{margin-top:clamp(1.4rem,2.7vw,2.15rem)}
+.rsv-hero .rsv-kicker{gap:1.05rem}
+.rsv-priceIn{padding-bottom:clamp(1.15rem,2.55vw,2.6rem)}
+@media(max-width:650px){
+ .rsv-hero figure{min-height:clamp(340px,94vw,420px)}
+ .rsv-hero figure img,.rsv-hero figure::before{height:100%}
+ .rsv-hero figure img{object-position:59% 56%}
+ .rsv-hero .heroCopy{padding-top:2.65rem;padding-bottom:1.7rem}
+ .rsv-hero .rsv-kicker{gap:.65rem;font-size:8.5px;letter-spacing:.13em;margin-bottom:.8rem}
+ .rsv-hero .rsv-kicker::before{width:13px}
+ .rsv-hero .rsv-actions{margin-top:1.2rem}
+}
+@media(max-width:650px){
+ .rsv-hero figure::before{
+  background:linear-gradient(0deg,#0e0c0b 1%,#0e0c0b28 42%,#0e0c0b60 100%),
+             linear-gradient(90deg,#120e0b87 0%,#120e0b58 46%,transparent 100%);
+ }
+ .rsv-hero .rsv-actions a:not(.rsv-primary){background:#17141070}
+ .rsv-hero .rsv-actions a:not(.rsv-primary):hover{background:#262017;color:#f3e6d2}
+}
+
+/* Vignette is an edge treatment, so the actual signs and room geometry stay as photographed. */
+#collection .collection-photo img{
+ object-position:50% 54%;
+ -webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.48) 9%,#000 24%,#000 70%,rgba(0,0,0,.43) 89%,transparent 100%),linear-gradient(90deg,#000 0%,#000 78%,transparent 100%);
+ mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.48) 9%,#000 24%,#000 70%,rgba(0,0,0,.43) 89%,transparent 100%),linear-gradient(90deg,#000 0%,#000 78%,transparent 100%);
+}
+#room figure:first-of-type img{object-position:center 43%}
+.rsv-door-crop{position:relative;overflow:hidden;aspect-ratio:338/224;
+ -webkit-mask-image:radial-gradient(ellipse 73% 81% at 51% 50%,#000 42%,transparent 100%);
+ mask-image:radial-gradient(ellipse 73% 81% at 51% 50%,#000 42%,transparent 100%);
+}
+#room .rsv-door-detail .rsv-door-crop img{
+ position:absolute;top:0;right:0;width:148%;max-width:none;height:auto;aspect-ratio:auto;
+ -webkit-mask-image:none;mask-image:none;
+}
+#access .ticket .rsv-entry-portrait{
+ width:100%;height:auto;max-width:420px;display:block;margin:0 auto 17px;
+ filter:saturate(.78) brightness(.88) contrast(.93);
+ -webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.57) 10%,#000 20%,#000 74%,rgba(0,0,0,.49) 89%,transparent 100%),radial-gradient(ellipse 75% 78% at 50% 48%,#000 41%,transparent 100%);
+ -webkit-mask-composite:source-in;
+ mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.57) 10%,#000 20%,#000 74%,rgba(0,0,0,.49) 89%,transparent 100%),radial-gradient(ellipse 75% 78% at 50% 48%,#000 41%,transparent 100%);
+ mask-composite:intersect;
+}
+@media(max-width:700px){
+ #collection .collection-photo img{
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.52) 9%,#000 23%,#000 69%,rgba(0,0,0,.42) 88%,transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.52) 9%,#000 23%,#000 69%,rgba(0,0,0,.42) 88%,transparent 100%);
+ }
+}
+#room figure:first-of-type img{height:auto;aspect-ratio:1.25;object-fit:cover}
+@media(max-width:700px){#room figure:first-of-type img{aspect-ratio:1.18}}
+
+/* Only the near-white backdrop is transparent. The original crest file is unchanged. */
+.closeout div>.rsv-close-crest{filter:url(#rsv-crest-paper);clip-path:inset(7px 10px 9px)}
+
+/* Keep the drinks photograph, without a separate explanatory text column. */
+.rsv-film.rsv-still{width:min(880px,90%);grid-template-columns:minmax(0,1fr)}
+.rsv-film.rsv-still figcaption{display:block;padding:.6rem 1rem 0;font-size:.75rem}
+.rsv-film.rsv-still figcaption span{display:block}
+
+/* Break at the meaning of a phrase, never inside a place name. */
+body:lang(ja) .rsv-keep{display:inline-block;white-space:nowrap}
+body:lang(ja) main h2{line-break:strict;text-wrap:balance}
+body:lang(ja) main p{line-break:strict;text-wrap:pretty}
+@media(max-width:700px){
+ body:lang(ja) #collection h2{font-size:clamp(25px,7.7vw,33px)}
+ body:lang(ja) .rsv-closing-address .rsv-keep{display:block}
+ body:lang(ja) .rsv-closing-address .rsv-address-punct{display:none}
+}
+
+/* Pure black surfaces. Photos, text colours and fine rules are independent of the background. */
+:root{--ink:#000;--scene-ink:#000;--reserve-shadow:#000;--reserve-near-black:#000}
+html,body{background:#000}
+:is(.mast,.mast nav,.rsv-hero,.rsv-hero figure,.rsv-hero .heroMeta,.rsv-price,.rsv-priceIn,
+ .rsv-price .rsv-priceTitle,.rsv-film,.rsv-still,#collection,#drinks,.pint,#room,.history-block,
+ #journal,#reserve,#access,#welcome,.closeout,footer,.quick,.factline,#bookBox,#bookState,
+ .contact-fields input,.contact-fields select,.texture .motion,.pint .motion-ctrl,.concept-wrap){background:#000}
+.rsv-priceTitle::before{content:none}
+.rsv-hero figure::before{
+ background:linear-gradient(90deg,#000e 0%,#000b 26%,#0005 53%,#0000 82%),
+            linear-gradient(0deg,#000 0%,#0008 13%,#0000 45%);
+}
+.pint-scene::after{background:linear-gradient(90deg,#000e 0%,#0007 48%,#0000 78%)}
+.closeout::after{background:linear-gradient(#000 0%,#000a 28%,#0009 63%,#000 100%)}
+.rsv-hero .rsv-actions .rsv-btn,.ctas a,.cta,.send,.quick .cta,.quick .cta.wine,.quick .cta:not(.wine),
+.rsv-primary,.cta.wine,.ctas .solid,.skip:focus{background:#000;color:#eadcc6}
+.rsv-hero .rsv-actions .rsv-btn:hover,.ctas a:hover,.cta:hover,.send:hover,.quick .cta.wine:hover,.closeout .actions a:hover{
+ background:#000;color:#fff1db;border-color:#eadcc6;
+}
+.days button[aria-pressed=true]{background:#000;color:#f3ddac;outline:1px solid #c5a36a}
+@media(max-width:650px){
+ .rsv-hero figure::before{
+  background:linear-gradient(0deg,#000 0%,#0003 44%,#0006 100%),linear-gradient(90deg,#0008,#0005 46%,#0000 100%);
+ }
+}
+.rsv-hero .rsv-actions a.rsv-btn:hover{background:#000;color:#fff1db}
+.rsv-hero .rsv-actions a:not(.rsv-primary){background:#000}
