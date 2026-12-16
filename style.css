@@ -43,3 +43,13 @@ h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-weight:500;line-height:1.37;text-wrap:b
 @media(max-width:700px){.factline{padding:14px 3vw}.factline small{font-size:10px}.factline b{font-size:26px}}
 .coverphoto{mask-image:linear-gradient(90deg,transparent 0%,black 23%)}.hero-inner{position:relative}.journal-hours{font-size:14px}.storypage a{overflow-wrap:anywhere}
 @media(max-width:700px){.coverphoto{mask-image:none}}
+
+/* Visit information and editorial details */
+.coverphoto{inset-inline-start:28%}.coverphoto img{object-position:50% 57%}
+.cover:after{background:linear-gradient(90deg,#15100cf5 4%,#15100cc9 35%,#150f0910 75%),linear-gradient(0deg,#110d0bd1,transparent 32%)}
+.hero-inner{padding-bottom:36px}.arrival-link{display:inline-flex;align-items:center;gap:10px;padding-block:10px;font:12px/1.65 Arial,sans-serif;letter-spacing:.045em;color:#f3debe;text-decoration:none}.arrival-link:before{content:'';width:25px;height:1px;background:#c5a36a}.arrival-link:hover{text-decoration:underline}
+.concept-wrap{background:#e5dccb;color:#33251c}.concept .label{color:#70452f}.concept .side{border-color:#ad9b84}.concept p{color:#52463c}.concept .engraving{filter:brightness(.59);width:140px}.collection-photo{overflow:hidden}.collection-photo img{object-position:50% 44%}.collection-copy h2{font-size:clamp(32px,3.3vw,57px)}
+.texture .motion{background:#1b1410}.menu-copy h2{margin-bottom:.22em}.menu-copy .amount{font:500 clamp(19px,1.6vw,25px)/1.4 var(--serif);letter-spacing:.01em}
+.route{border-color:#55483d}.ticket .entryshot{height:clamp(208px,20vw,275px);object-position:50% 44%}.visitcopy address{margin-block:16px 5px;font-style:normal}.arrival-address{color:var(--ivory);font:600 15px/1.85 Arial,sans-serif;display:block}
+.film-under .film-label{letter-spacing:.02em}.quick .cta{letter-spacing:.035em}.actions a{transition:background-color .16s ease}
+@media(max-width:700px){.coverphoto{inset:0}.cover:after{background:linear-gradient(90deg,#140d09de,#170d094a),linear-gradient(0deg,#140e0ce0,transparent 59%)}.hero-inner{padding-bottom:15px}.hero-kicker{margin-bottom:6px}.arrival-link{font-size:11px;letter-spacing:.005em}.concept .engraving{width:78px}.ticket .entryshot{height:205px}.visitcopy address{margin-block:12px 4px}}
