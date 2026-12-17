@@ -486,3 +486,13 @@ html,body{background:#000}
 .rsv-price strong span,.rsv-price strong small{font-family:var(--jp),serif;font-weight:600}
 
 .rsv-open{margin:.95rem 0 0;padding-left:1.05rem;font:800 .86rem/1.4 var(--rsv-sans);letter-spacing:.055em;color:#eadcc6}
+
+/* Film grain: a fixed, non-interactive noise layer softens the restored
+   photos' painterly detail on large screens without heavier image files. */
+body::after{
+ content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;
+ opacity:.05;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+ background-size:180px 180px;
+}
+@media (prefers-reduced-motion:reduce){body::after{opacity:.04}}
