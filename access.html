@@ -61,9 +61,16 @@ h1,h2{font-family:'Shippori Mincho',serif}
 
       <section aria-labelledby="hours-h">
         <h2 id="hours-h">営業時間</h2>
-        <p>18:00 から 翌 3:00 まで</p>
+        <p>月曜日から木曜日と土曜日は、18:00 から 翌 3:00 まで。</p>
+        <p>金曜日は、18:00 から 翌 3:30 まで。</p>
+        <p>日曜日は定休日です。</p>
+        <p id="holidays" class="note" hidden>年末年始のお知らせ：12月31日まで通常営業、1月1日は休業、1月2日・3日は営業します。</p>
         <p>定休日や臨時のお休みは、InstagramまたはLINEでご確認ください。</p>
       </section>
+      <script>
+      (function(){var n=new Date(),m=n.getMonth()+1,d=n.getDate();
+       if(m===12||(m===1&&d<=4)){var h=document.getElementById('holidays'); if(h){h.hidden=false;}}})();
+      </script>
 
       <section aria-labelledby="access-h">
         <h2 id="access-h">場所・アクセス</h2>
